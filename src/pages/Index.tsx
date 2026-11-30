@@ -56,10 +56,14 @@ const Index = () => {
     setSelectedRegion(region)
     setGameMode("flashcard")
     setAnsweredQuestions(new Set())
+    setScore(0)
+    setDifficulty(null)
+    setCurrentQuestionIndex(0)
   }
 
   const handleDifficultySelect = (level: string) => {
     setDifficulty(level.toLowerCase())
+    setScore(0)
     setCurrentQuestionIndex(0)
     setAnsweredQuestions(new Set())
   }
@@ -200,6 +204,7 @@ const Index = () => {
                 </h2>
                 {getCurrentQuestion() && gameMode === "flashcard" ? (
                   <FlashCard
+                    key={`${selectedRegion}-${difficulty}-${currentQuestionIndex}`}
                     front={getCurrentQuestion()!.front}
                     back={getCurrentQuestion()!.back}
                     pronunciation={getCurrentQuestion()!.pronunciation}
@@ -214,7 +219,9 @@ const Index = () => {
                   />
                 ) : getCurrentQuestion() ? (
                   <MultipleChoice
+                    key={`${selectedRegion}-${difficulty}-${currentQuestionIndex}`}
                     question={getCurrentQuestion()!.front}
+                    alreadyAnswered={answeredQuestions.has(String(currentQuestionIndex))}
                     options={getCurrentQuestion()!.options!}
                     correctAnswer={getCurrentQuestion()!.back}
                     onCorrect={handleCorrectAnswer}
@@ -228,7 +235,7 @@ const Index = () => {
                   />
                 ) : null}
               </div>
-              <ChatBot region={selectedRegion} />
+              <ChatBot region={selectedRegion} question={getCurrentQuestion()?.front} answer={getCurrentQuestion()?.back} />
             </div>
           </motion.div>
         )}

@@ -63,15 +63,16 @@ const FlashCard = ({
         </label>
       </div>
       
-      <div className="relative w-[300px] h-[400px] [perspective:1000px]">
+      <div className="relative w-full max-w-[300px] h-[400px] [perspective:1000px]">
         <div 
           className={`relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] ${
             isFlipped ? '[transform:rotateY(180deg)]' : ''
           }`}
         >
           {/* Front of card */}
-          <div 
-            className="absolute w-full h-full [backface-visibility:hidden]"
+          <button type="button"
+            className="absolute w-full h-full [backface-visibility:hidden] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label={`Flip card: ${front}`}
             onClick={handleFlip}
           >
             <Card 
@@ -84,7 +85,7 @@ const FlashCard = ({
                 </span>
               )}
             </Card>
-          </div>
+          </button>
 
           {/* Back of card */}
           <div 
@@ -115,7 +116,7 @@ const FlashCard = ({
         <div className="flex flex-col items-start">
           <Button
             variant="outline"
-            onClick={onPrevious}
+            onClick={() => { setIsFlipped(false); onPrevious() }}
             disabled={!hasPrevious}
             className="flex items-center gap-2"
           >
@@ -131,7 +132,7 @@ const FlashCard = ({
         <div className="flex flex-col items-end">
           <Button
             variant="outline"
-            onClick={onNext}
+            onClick={() => { setIsFlipped(false); onNext() }}
             disabled={!hasNext}
             className="flex items-center gap-2"
           >

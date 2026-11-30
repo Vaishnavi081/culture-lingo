@@ -1,6 +1,6 @@
 # Culture Lingo
 
-Culture Lingo is an interactive learning app for exploring languages and culture across six Indian regions: Tamil Nadu, Kerala, Karnataka, Maharashtra, Punjab, and Bengal. Learners choose a region and difficulty, then study flashcards or answer multiple-choice questions. The interface also includes a region-aware chat assistant.
+Culture Lingo is an interactive learning app for exploring languages and culture across six Indian regions: Tamil Nadu, Kerala, Karnataka, Maharashtra, Punjab, and Bengal. Learners choose a region and difficulty, then study flashcards or answer multiple-choice questions. The interface also includes local practice notes and a hint for the current phrase.
 
 ## Stack
 
@@ -16,4 +16,4 @@ Run `npm run build` for a production build and `npm run lint` for lint checks. Q
 
 ## Notes
 
-Quiz scores count each question once during a learning session. External image and chat services may require connectivity or service configuration. The original project was generated with Lovable; the source can also be edited locally.
+Quiz scores count each question once during a learning session. External region images require connectivity; practice notes work offline. The original project was generated with Lovable; the source can also be edited locally.

@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
@@ -13,6 +14,7 @@ interface MultipleChoiceProps {
   hasPrevious?: boolean
   nextQuestion?: string
   previousQuestion?: string
+  alreadyAnswered?: boolean
 }
 
 const MultipleChoice = ({
@@ -26,9 +28,13 @@ const MultipleChoice = ({
   hasNext,
   hasPrevious,
   nextQuestion,
-  previousQuestion
+  previousQuestion,
+  alreadyAnswered = false
 }: MultipleChoiceProps) => {
+  const [selected, setSelected] = useState<string | null>(null)
   const handleOptionClick = (option: string) => {
+    if (selected !== null || alreadyAnswered) return
+    setSelected(option)
     if (option === correctAnswer) {
       onCorrect()
     } else {
@@ -46,11 +52,19 @@ const MultipleChoice = ({
             variant="outline"
             className="w-full text-left justify-start h-auto py-4 px-6"
             onClick={() => handleOptionClick(option)}
+            disabled={selected !== null || alreadyAnswered}
+            aria-label={`${option}${selected === option ? (option === correctAnswer ? ', correct' : ', incorrect') : ''}`}
           >
             {option}
           </Button>
         ))}
       </div>
+      {(selected !== null || alreadyAnswered) && (
+        <p role="status" className="text-sm text-muted-foreground">
+          {selected === null ? 'Already answered. Move to the next question.' :
+            selected === correctAnswer ? 'Correct!' : `The correct answer is ${correctAnswer}.`}
+        </p>
+      )}
 
       <div className="flex justify-between items-center mt-8">
         <div className="flex flex-col items-start">
