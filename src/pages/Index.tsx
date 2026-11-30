@@ -49,15 +49,19 @@ const Index = () => {
   const [gameMode, setGameMode] = useState<"flashcard" | "quiz" | null>(null)
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
   const [showAnswer, setShowAnswer] = useState(false)
+  const [answeredQuestions, setAnsweredQuestions] = useState<Set<string>>(new Set())
   const { toast } = useToast()
 
   const handleRegionSelect = (region: string) => {
     setSelectedRegion(region)
     setGameMode("flashcard")
+    setAnsweredQuestions(new Set())
   }
 
   const handleDifficultySelect = (level: string) => {
     setDifficulty(level.toLowerCase())
+    setCurrentQuestionIndex(0)
+    setAnsweredQuestions(new Set())
   }
 
   const resetGame = () => {
@@ -66,9 +70,13 @@ const Index = () => {
     setScore(0)
     setGameMode(null)
     setCurrentQuestionIndex(0)
+    setAnsweredQuestions(new Set())
   }
 
   const handleCorrectAnswer = () => {
+    const key = String(currentQuestionIndex)
+    if (answeredQuestions.has(key)) return
+    setAnsweredQuestions((prev) => new Set(prev).add(key))
     setScore((prev) => prev + 1)
     toast({
       title: "Correct!",
@@ -78,6 +86,9 @@ const Index = () => {
   }
 
   const handleIncorrectAnswer = (selectedAnswer: string, correctAnswer: string) => {
+    const key = String(currentQuestionIndex)
+    if (answeredQuestions.has(key)) return
+    setAnsweredQuestions((prev) => new Set(prev).add(key))
     toast({
       title: "Incorrect",
       description: `The correct answer was: ${correctAnswer}`,
